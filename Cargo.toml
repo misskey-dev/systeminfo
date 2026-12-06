@@ -1,0 +1,22 @@
+
+[package]
+authors = ["Misskey Project"]
+edition = "2021"
+name = "systeminfo"
+version = "0.1.0"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+napi = { version = "3.16.3", features = ["async"] }
+napi-derive = "3.7.2"
+netdev = { version = "0.48.1", default-features = false, features = ["gateway"] }
+sysinfo = "0.40.5"
+
+[build-dependencies]
+napi-build = "2.7.0"
+
+[profile.release]
+lto = true
+strip = "symbols"
